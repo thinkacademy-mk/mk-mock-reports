@@ -25,6 +25,7 @@ jobs:
             /mock-current-frontend.zip
             /mock-20261030-score-rank-pdfs-*.zip
             /mock-incremental-*-pdfs-*.zip
+            /mock-round-2-*.zip
             /deploy-manifest.json
             /verify_deploy.py
           sparse-checkout-cone-mode: false
@@ -38,6 +39,8 @@ jobs:
             unzip -q "$archive" -d _site
           done
           python3 verify_deploy.py _site deploy-manifest.json
+          for archive in mock-round-2-*.zip; do unzip -oq "$archive" -d _site; done
+          test -s _site/mock-1/index.html && test -s _site/mock-2/index.html
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
